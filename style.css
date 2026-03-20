@@ -1,0 +1,280 @@
+/* =========================================================
+   Pencil Sketch + Warm Pastel + Gray Theme (Bootstrap add-on)
+   Load AFTER bootstrap.css
+   ========================================================= */
+
+/* --- Palette + global feel --- */
+:root{
+  --paper: #f7f1e8;        /* warm paper */
+  --paper-2: #fbf6ef;      /* lighter paper */
+  --ink: #2f2f33;          /* graphite */
+  --ink-soft: #5c5c66;     /* softer graphite */
+  --muted: #7c7c86;
+
+  --pastel-peach: #f7c9b6;
+  --pastel-rose:  #f3b6c8;
+  --pastel-butter:#f4e3a1;
+  --pastel-sage:  #cfe3cf;
+  --pastel-sky:   #cfe1f7;
+
+  --line: rgba(47,47,51,.32);
+  --line-2: rgba(47,47,51,.18);
+
+  --radius: 18px;
+  --radius-sm: 12px;
+
+  --shadow-sketch: 0 10px 25px rgba(47,47,51,.08);
+  --shadow-soft:   0 6px 16px rgba(47,47,51,.06);
+}
+
+/* Use a “sketchy” vibe via font + texture.
+   If you want a real sketch font, add one (Google font) later.
+*/
+html, body{
+  height: 100%;
+}
+
+body{
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 800px at 20% 10%, rgba(247,201,182,.35), transparent 60%),
+    radial-gradient(900px 700px at 80% 20%, rgba(207,227,207,.30), transparent 55%),
+    radial-gradient(1000px 800px at 50% 90%, rgba(207,225,247,.22), transparent 60%),
+    linear-gradient(0deg, var(--paper), var(--paper-2));
+  font-family: ui-rounded, "Segoe UI", system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.1px;
+}
+
+/* Subtle paper grain */
+body::before{
+  content:"";
+  position: fixed;
+  inset: 0;
+  pointer-events:none;
+  opacity:.10;
+  mix-blend-mode:multiply;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.08) 0px, rgba(0,0,0,.08) 1px, transparent 1px, transparent 6px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0px, rgba(0,0,0,.05) 1px, transparent 1px, transparent 10px);
+}
+
+/* --- Containers / sections --- */
+.bg-light{
+  background: transparent !important; /* let paper background show through */
+}
+
+.container{
+  /* gives your page a framed “sketchbook” feel */
+  padding-top: 1rem;
+  padding-bottom: 2rem;
+}
+
+/* --- Headings + muted text --- */
+.h1, h1{
+  font-weight: 800;
+  letter-spacing: .2px;
+  color: var(--ink);
+  text-shadow: 0 1px 0 rgba(255,255,255,.7);
+}
+
+.h5, h5{
+  font-weight: 650;
+  color: var(--ink-soft);
+}
+
+.text-muted{
+  color: var(--muted) !important;
+}
+
+.text-secondary{
+  color: rgba(47,47,51,.62) !important;
+}
+
+/* --- Cards (sketch outline + warm fill) --- */
+.card{
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.70), rgba(255,255,255,.45));
+  box-shadow: var(--shadow-soft);
+  position: relative;
+  overflow: hidden;
+}
+
+/* little doodle corner */
+.card::after{
+  content:"";
+  position:absolute;
+  top:-40px;
+  right:-60px;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle at 30% 30%, rgba(244,227,161,.45), transparent 55%);
+  transform: rotate(10deg);
+  opacity:.8;
+}
+
+.card-body{
+  padding: 1.25rem 1.25rem;
+}
+
+/* Your custom class mentioned */
+.measure-card{
+  border-style: dashed;
+  border-color: var(--line);
+  background:
+    linear-gradient(180deg, rgba(247,201,182,.22), rgba(255,255,255,.35));
+}
+
+/* --- Buttons: sketch borders + pastel fills --- */
+.btn{
+  border-radius: 999px;
+  border-width: 2px;
+  font-weight: 700;
+  letter-spacing: .15px;
+  box-shadow: 0 3px 0 rgba(47,47,51,.10);
+  transition: transform .05s ease, box-shadow .2s ease, background-color .2s ease;
+}
+
+.btn:active{
+  transform: translateY(1px);
+  box-shadow: 0 2px 0 rgba(47,47,51,.10);
+}
+
+.btn-primary{
+  color: var(--ink) !important;
+  background: linear-gradient(180deg, rgba(247,201,182,.95), rgba(243,182,200,.90)) !important;
+  border-color: rgba(47,47,51,.35) !important;
+}
+
+.btn-success{
+  color: var(--ink) !important;
+  background: linear-gradient(180deg, rgba(207,227,207,.95), rgba(244,227,161,.60)) !important;
+  border-color: rgba(47,47,51,.30) !important;
+}
+
+.btn-outline-secondary{
+  color: var(--ink-soft) !important;
+  background: rgba(255,255,255,.35) !important;
+  border-color: rgba(47,47,51,.28) !important;
+}
+
+.btn-outline-danger{
+  color: #7a2c3a !important;
+  background: rgba(243,182,200,.22) !important;
+  border-color: rgba(122,44,58,.35) !important;
+}
+
+.btn-outline-success{
+  color: #2f5a3a !important;
+  background: rgba(207,227,207,.22) !important;
+  border-color: rgba(47,90,58,.35) !important;
+}
+
+.btn-outline-primary{
+  color: var(--ink) !important;
+  background: rgba(207,225,247,.25) !important;
+  border-color: rgba(47,47,51,.28) !important;
+}
+
+.btn-sm{
+  padding: .35rem .8rem;
+  font-size: .85rem;
+}
+
+/* --- Forms: soft input, pencil focus ring --- */
+.form-label{
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+.form-control,
+.form-select{
+  border-radius: var(--radius-sm);
+  border: 2px solid rgba(47,47,51,.22);
+  background: rgba(255,255,255,.55);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+  color: var(--ink);
+}
+
+.form-control:focus,
+.form-select:focus{
+  border-color: rgba(47,47,51,.45);
+  box-shadow:
+    0 0 0 .2rem rgba(247,201,182,.35),
+    0 0 0 .35rem rgba(207,227,207,.22);
+  background: rgba(255,255,255,.72);
+}
+
+/* Smaller select */
+.form-select-sm{
+  border-radius: 999px;
+}
+
+/* Validation */
+.invalid-feedback{
+  font-weight: 650;
+  color: #7a2c3a;
+}
+
+/* --- Badges: cute labels --- */
+.badge{
+  border-radius: 999px;
+  border: 2px solid rgba(47,47,51,.22);
+  padding: .4rem .65rem;
+  font-weight: 750;
+}
+
+.text-bg-secondary{
+  background: rgba(92,92,102,.14) !important;
+  color: var(--ink) !important;
+}
+
+/* --- List group: sketch separators --- */
+.list-group{
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 2px solid rgba(47,47,51,.18);
+  background: rgba(255,255,255,.35);
+}
+
+.list-group .list-group-item{
+  background: transparent;
+  border-color: rgba(47,47,51,.14);
+  color: var(--ink);
+}
+
+.list-group .list-group-item:hover{
+  background: rgba(244,227,161,.16);
+}
+
+/* --- Vertical rule --- */
+.vr{
+  opacity: .35;
+}
+
+/* --- Images: “pasted in” feel --- */
+.img-fluid,
+.measure-image{
+  border-radius: var(--radius);
+  border: 2px solid rgba(47,47,51,.18);
+  box-shadow: var(--shadow-sketch);
+  background: rgba(255,255,255,.35);
+}
+
+/* --- Helpful utility tweaks (safe) --- */
+.rounded{
+  border-radius: var(--radius) !important;
+}
+
+.bg-white{
+  background: rgba(255,255,255,.55) !important;
+}
+
+/* Optional: make “how-to” sections stand out if you use that class */
+.how-to{
+  border: 2px dashed rgba(47,47,51,.24);
+  background: rgba(207,225,247,.20);
+  border-radius: var(--radius);
+  padding: 1rem;
+}

@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Measurements Guide</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- My Styling -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-light">
+  <div class="container py-4">
+
+    <!-- Top of page -->
+    <header class="mb-4">
+      <div class="d-flex flex-column flex-lg-row align-items-start align-items-lg-center justify-content-between gap-4">
+
+        <!-- Title -->
+        <div>
+          <h1 class="h1 mb-1">Measurements Guide</h1>
+          <h3 class="h5 mb-1 text-muted">Online Shopping Helper</h3>
+          <p class="text-secondary mb-0">
+            Save measurements, track changes, and reuse or edit the data anytime.
+          </p>
+        </div>
+
+        <!-- Units + Status -->
+        <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-2">
+          <div class="d-flex align-items-center gap-2">
+            <label for="globalUnit" class="text-secondary small mb-0">
+              Default Units
+            </label>
+            <select id="globalUnit" class="form-select form-select-sm" style="width: 160px;">
+              <option value="in">Inches (in)</option>
+              <option value="cm">Centimeters (cm)</option>
+            </select>
+          </div>
+
+          <div id="status" class="small text-secondary ms-sm-2"></div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="d-flex flex-wrap justify-content-start justify-content-lg-end gap-2">
+          <button type="button" id="btnSave" class="btn btn-primary">
+            Save Entry
+          </button>
+
+          <button type="button" id="btnNew" class="btn btn-outline-secondary">
+            New / Clear
+          </button>
+
+          <button type="button" id="btnClearAll" class="btn btn-outline-danger">
+            Clear All
+          </button>
+
+          <button type="button" id="btnDownload" class="btn btn-success">
+            Download JSON
+          </button>
+
+          <label class="btn btn-outline-success mb-0">
+            Upload JSON
+            <input id="fileUpload" type="file" accept="application/json" hidden>
+          </label>
+        </div>
+
+      </div>
+      <hr class="my-4">
+    </header>
+
+    <main>
+      <div class="card-body">
+        <h2 class="h5 mb-3">Basic Information</h2>
+
+        <form id="measureForm" class="needs-validation" novalidate>
+
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <label for="date" class="form-label">Date</label>
+              <input id="date" type="date" class="form-control" required>
+              <div class="invalid-feedback">Please choose a date.</div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <label for="personName" class="form-label">Name</label>
+              <input id="personName" type="text" class="form-control" placeholder="e.g., Alex">
+            </div>
+
+            <div class="col-12 col-md-6">
+              <label for="sizingType" class="form-label">Sizing / Fit Type</label>
+              <select id="sizingType" class="form-select">
+                <option value="">Unspecified</option>
+                <option value="female">Female / Women’s</option>
+                <option value="male">Male / Men’s</option>
+                <option value="petite">Petite</option>
+                <option value="kids">Kids</option>
+                <option value="unisex">Unisex</option>
+                <option value="custom">Custom</option>
+              </select>
+            </div>
+
+            <div class="col-12 col-lg-6">
+              <label for="generalNotes" class="form-label">General Notes</label>
+              <textarea id="generalNotes" class="form-control" rows="3"
+                placeholder="Anything about fit preferences, brands, tailoring, etc."></textarea>
+            </div>
+
+            <!-- Height -->
+            <div class="p-3  rounded bg-white" data-measure="height">
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <div>
+                  <div class="">Height</div>
+                  <div class="text-secondary small used-for">Used for: overall fit, inseam estimation, size charts
+                  </div>
+                </div>
+              
+              </div>
+              <div class="row g-2 mt-2 align-items-end">
+                <div class="col-12 col-md-4">
+                  <label class="form-label small mb-1">Value</label>
+                  <input class="form-control" type="number" step="0.1" min="0" data-field="value"
+                    placeholder="e.g., 68">
+                </div>
+                <div class="col-12 col-md-3">
+                  <label class="form-label small mb-1">Unit</label>
+                  <select class="form-select" data-field="unit">
+                    <option value="in">in</option>
+                    <option value="ft/in">ft/in</option>
+                    <option value="cm">cm</option>
+                  </select>
+                </div>
+                <div class="col-12 col-md-5">
+                  <label class="form-label small mb-1">Notes</label>
+                  <input class="form-control" type="text" data-field="note" placeholder="e.g., measured without shoes">
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Weight -->
+            <div class="p-3 rounded bg-white" data-measure="weight">
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <div>
+                  <div class="">Weight</div>
+                  <div class="text-secondary small used-for">Used for: some brand fit guidance, athletic sizing,
+                    tailoring notes</div>
+                </div>
+
+              </div>
+              <div class="row g-2 mt-2 align-items-end">
+                <div class="col-12 col-md-4">
+                  <label class="form-label small mb-1">Value</label>
+                  <input class="form-control" type="number" step="0.1" min="0" data-field="value"
+                    placeholder="e.g., 160">
+                </div>
+                <div class="col-12 col-md-3">
+                  <label class="form-label small mb-1">Unit</label>
+                  <select class="form-select" data-field="unit">
+                    <option value="lb">lb</option>
+                    <option value="kg">kg</option>
+                  </select>
+                </div>
+                <div class="col-12 col-md-5">
+                  <label class="form-label small mb-1">Notes</label>
+                  <input class="form-control" type="text" data-field="note" placeholder="e.g., morning weigh-in">
+                </div>
+              </div>
+            </div>
+
+            <hr class="my-4">
+
+            <!-- Measurements -->
+            <h3 class="h5  mb-3">Measurements</h3>
+
+            <!-- Chest -->
+            <section class="card shadow-sm measure-card" data-section="chest" data-allow-multiple="true"
+              data-title="Chest / Bust" data-usedfor="Used for: tops, jackets, dresses, bras (bust)"
+              data-howto="Wearing a typical bra for you (or the one you intend to wear), measure around the fullest part of your bust. Keep the tape snug but not tight; relax arms at your sides. Always measure—don’t assume."
+              data-image="https://www.thatbritishtweedcompany.co.uk/wp-content/uploads/2019/10/Womens-Bust-r.gif">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col">
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3">
+                      <div class="flex-grow-1">
+                        <h3 class="h5 mb-1">Chest / Bust</h3>
+                        <div class="text-secondary small used-for">Used for: tops, jackets, dresses, bras (bust)</div>
+                        <div class="text-secondary small how-to mt-2">
+                          Wearing a typical bra for you (or the bra you intend to wear if its specific), measure the
+                          circumference of your bust at its fullest point. Do not pull the tape measure tight and try to
+                          relax your arms by your sides. The value should basically be your bra size (i.e 36DD) but
+                          always measure never assume.
+                        </div>
+                      </div>
+
+                    </div>
+                    <div class="mt-3" data-entries>
+                      <div class="row g-2 mt-2 align-items-end">
+                        <div class="col-12 col-md-4">
+                          <label class="form-label small mb-1">Value</label>
+                          <input class="form-control" type="number" step="0.1" min="0" data-field="value"
+                            placeholder="e.g., 38">
+                        </div>
+                        <div class="col-12 col-md-3">
+                          <label class="form-label small mb-1">Unit</label>
+                          <select class="form-select" data-field="unit">
+                            <option value="in">in</option>
+                            <option value="cm">cm</option>
+                          </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                          <label for="sizingType" class="form-label">Sizing / Fit Type</label>
+                          <select id="sizingType" class="form-select">
+                            <option value="">Unspecified</option>
+                            <option value="female">Female / Women’s</option>
+                            <option value="male">Male / Men’s</option>
+                            <option value="petite">Petite</option>
+                            <option value="kids">Kids</option>
+                            <option value="unisex">Unisex</option>
+                            <option value="custom">Custom</option>
+                          </select>
+                        </div>
+                        <div class="col-12 col-md-5">
+                          <label class="form-label small mb-1">Notes</label>
+                          <input class="form-control" type="text" data-field="note"
+                            placeholder="e.g., measured at fullest point">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col text-center" style="max-width: 220px;">
+                    <img class="img-fluid measure-image" alt="Chest/Bust measurement guide"
+                      src="https://www.thatbritishtweedcompany.co.uk/wp-content/uploads/2019/10/Womens-Bust-r.gif">
+                  </div>
+                </div>
+
+                <div class="mt-3 d-flex gap-2">
+                  <button type="button" class="btn btn-outline-primary btn-sm" data-add-entry>
+                    + Add another Chest/Bust measurement
+                  </button>
+                </div>
+              </div>
+            </section>
+
+
+            <!-- Under Bust -->
+            <section class="card shadow-sm measure-card" data-section="underBust" data-allow-multiple="true"
+              data-title="Under Bust" data-usedfor="Used for: bra band size, fitted tops, dress shaping"
+              data-howto="Measure around your ribcage directly under the bust where a bra band would sit. Keep the tape level and snug (not tight). Breathe normally—don’t hold your breath."
+              data-image="https://www.thatbritishtweedcompany.co.uk/wp-content/uploads/2019/10/Womens-Underbust-r.gif">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col">
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3">
+                      <div class="flex-grow-1">
+                        <h3 class="h5 mb-1">Under Bust</h3>
+                        <div class="text-secondary small used-for">Used for: bra band size, fitted tops, dress shaping
+                        </div>
+                        <div class="text-secondary small how-to mt-2">
+                          Again, whilst wearing a properly fitted bra, measure the circumference of your chest, directly underneath your breasts.  Ensure the tape measure is level and not twisted.  The value should be the band size of your bra if it were properly fit.
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mt-3" data-entries>
+                      <div class="row g-2 mt-2 align-items-end">
+                        <div class="col-12 col-md-4">
+                          <label class="form-label small mb-1">Value</label>
+                          <input class="form-control" type="number" step="0.1" min="0" data-field="value"
+                            placeholder="e.g., 32">
+                        </div>
+                        <div class="col-12 col-md-3">
+                          <label class="form-label small mb-1">Unit</label>
+                          <select class="form-select" data-field="unit">
+                            <option value="in">in</option>
+                            <option value="cm">cm</option>
+                          </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                          <label class="form-label">Sizing / Fit Type</label>
+                          <select class="form-select" data-field="sizingType">
+                            <option value="">Unspecified</option>
+                            <option value="female">Female / Women’s</option>
+                            <option value="male">Male / Men’s</option>
+                            <option value="petite">Petite</option>
+                            <option value="kids">Kids</option>
+                            <option value="unisex">Unisex</option>
+                            <option value="custom">Custom</option>
+                          </select>
+                        </div>
+                        <div class="col-12 col-md-5">
+                          <label class="form-label small mb-1">Notes</label>
+                          <input class="form-control" type="text" data-field="note"
+                            placeholder="e.g., snug but comfortable">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-md-auto text-center" style="max-width: 220px;">
+                    <img class="img-fluid measure-image" alt="Under bust measurement guide"
+                      src="https://www.thatbritishtweedcompany.co.uk/wp-content/uploads/2019/10/Womens-Underbust-r.gif">
+                  </div>
+                </div>
+
+                <div class="mt-3 d-flex gap-2">
+                  <button type="button" class="btn btn-outline-primary btn-sm" data-add-entry>
+                    + Add another Under Bust measurement
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Shoulders -->
+            <section class="card shadow-sm measure-card" data-section="shoulders" data-allow-multiple="true"
+              data-title="Shoulders" data-usedfor="Used for: jackets, blazers, tops; shoulder seam placement"
+              data-howto="Measure across the upper back from shoulder point to shoulder point (where shoulder seams would sit). Keep the tape straight and level."
+              data-image="https://www.thatbritishtweedcompany.co.uk/wp-content/uploads/2019/10/Womens-Shoulders-r.gif">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col">
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3">
+                      <div class="flex-grow-1">
+                        <h3 class="h5 mb-1">Shoulders</h3>
+                        <div class="text-secondary small used-for">Used for: jackets, blazers, tops; shoulder seam
+                          placement</div>
+                        <div class="text-secondary small how-to mt-2">
+                          Measure across the top of the back from the tip of one shoulder to the other, its not necessarily a straight line but rather follow your natural curvature of the upper back. If you struggle to identify the tip of the shoulder and have a shirt / jacket that fits well, you can simply measure between the shoulder seams.
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mt-3" data-entries>
+                      <div class="row g-2 mt-2 align-items-end">
+                        <div class="col-12 col-md-4">
+                          <label class="form-label small mb-1">Value</label>
+                          <input class="form-control" type="number" step="0.1" min="0" data-field="value"
+                            placeholder="e.g., 18">
+                        </div>
+                        <div class="col-12 col-md-3">
+                          <label class="form-label small mb-1">Unit</label>
+                          <select class="form-select" data-field="unit">
+                            <option value="in">in</option>
+                            <option value="cm">cm</option>
+                          </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                          <label class="form-label">Sizing / Fit Type</label>
+                          <select class="form-select" data-field="sizingType">
+                            <option value="">Unspecified</option>
+                            <option value="female">Female / Women’s</option>
+                            <option value="male">Male / Men’s</option>
+                            <option value="petite">Petite</option>
+                            <option value="kids">Kids</option>
+                            <option value="unisex">Unisex</option>
+                            <option value="custom">Custom</option>
+                          </select>
+                        </div>
+                        <div class="col-12 col-md-5">
+                          <label class="form-label small mb-1">Notes</label>
+                          <input class="form-control" type="text" data-field="note"
+                            placeholder="e.g., shoulder point to point">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-md-auto text-center" style="max-width: 220px;">
+                    <img class="img-fluid measure-image" alt="Shoulders measurement guide"
+                      src="https://www.thatbritishtweedcompany.co.uk/wp-content/uploads/2019/10/Womens-Shoulders-r.gif">
+                  </div>
+                </div>
+
+                <div class="mt-3 d-flex gap-2">
+                  <button type="button" class="btn btn-outline-primary btn-sm" data-add-entry>
+                    + Add another Shoulders measurement
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Neck -->
+            <section class="card shadow-sm measure-card" data-section="neck" data-allow-multiple="true"
+              data-title="Neck" data-usedfor="Used for: collars, dress shirts, necklaces, turtlenecks"
+              data-howto="Measure around the base of the neck where a collar would sit. Keep one finger under the tape for comfort (especially for shirts)."
+              data-image="https://www.thatbritishtweedcompany.co.uk/wp-content/uploads/2019/10/Womens-Neck-r.gif">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col">
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3">
+                      <div class="flex-grow-1">
+                        <h3 class="h5 mb-1">Neck</h3>
+                        <div class="text-secondary small used-for">Used for: collars, dress shirts, necklaces,
+                          turtlenecks</div>
+                        <div class="text-secondary small how-to mt-2">
+                          Measure the circumference of your neck at the height where your collar would sit. If you wish to be sure you of the height you can wear a shirt that fits you well.
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mt-3" data-entries>
+                      <div class="row g-2 mt-2 align-items-end">
+                        <div class="col-12 col-md-4">
+                          <label class="form-label small mb-1">Value</label>
+                          <input class="form-control" type="number" step="0.1" min="0" data-field="value"
+                            placeholder="e.g., 15.5">
+                        </div>
+                        <div class="col-12 col-md-3">
+                          <label class="form-label small mb-1">Unit</label>
+                          <select class="form-select" data-field="unit">
+                            <option value="in">in</option>
+                            <option value="cm">cm</option>
+                          </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                          <label class="form-label">Sizing / Fit Type</label>
+                          <select class="form-select" data-field="sizingType">
+                            <option value="">Unspecified</option>
+                            <option value="female">Female / Women’s</option>
+                            <option value="male">Male / Men’s</option>
+                            <option value="petite">Petite</option>
+                            <option value="kids">Kids</option>
+                            <option value="unisex">Unisex</option>
+                            <option value="custom">Custom</option>
+                          </select>
+                        </div>
+                        <div class="col-12 col-md-5">
+                          <label class="form-label small mb-1">Notes</label>
+                          <input class="form-control" type="text" data-field="note"
+                            placeholder="e.g., one finger under tape">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-md-auto text-center" style="max-width: 220px;">
+                    <img class="img-fluid measure-image" alt="Neck measurement guide"
+                      src="https://www.thatbritishtweedcompany.co.uk/wp-content/uploads/2019/10/Womens-Neck-r.gif">
+                  </div>
+                </div>
+
+                <div class="mt-3 d-flex gap-2">
+                  <button type="button" class="btn btn-outline-primary btn-sm" data-add-entry>
+                    + Add another Neck measurement
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Waist -->
+            <section class="card shadow-sm measure-card" data-section="waist" data-allow-multiple="true"
+              data-title="Waist" data-usedfor="Used for: pants, skirts, dresses; natural waist fit"
+              data-howto="Measure around the natural waist (narrowest point, usually above the belly button). Keep tape level and don’t suck in."
+              data-image="https://www.thatbritishtweedcompany.co.uk/wp-content/uploads/2019/10/Womens-Natural-Waist-r.gif">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col">
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3">
+                      <div class="flex-grow-1">
+                        <h3 class="h5 mb-1">Waist</h3>
+                        <div class="text-secondary small used-for">Used for: pants, skirts, dresses; natural waist fit
+                        </div>
+                        <div class="text-secondary small how-to mt-2">
+                          Stand relaxed with your feet hip width apart and measure around your natural waist, i.e. the narrowest part of the body. Make sure the tape measure is snug but not tight, level to the floor and not twisted.
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mt-3" data-entries>
+                      <div class="row g-2 mt-2 align-items-end">
+                        <div class="col-12 col-md-4">
+                          <label class="form-label small mb-1">Value</label>
+                          <input class="form-control" type="number" step="0.1" min="0" data-field="value"
+                            placeholder="e.g., 32">
+                        </div>
+                        <div class="col-12 col-md-3">
+                          <label class="form-label small mb-1">Unit</label>
+                          <select class="form-select" data-field="unit">
+                            <option value="in">in</option>
+                            <option value="cm">cm</option>
+                          </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                          <label class="form-label">Sizing / Fit Type</label>
+                          <select class="form-select" data-field="sizingType">
+                            <option value="">Unspecified</option>
+                            <option value="female">Female / Women’s</option>
+                            <option value="male">Male / Men’s</option>
+                            <option value="petite">Petite</option>
+                            <option value="kids">Kids</option>
+                            <option value="unisex">Unisex</option>
+                            <option value="custom">Custom</option>
+                          </select>
+                        </div>
+                        <div class="col-12 col-md-5">
+                          <label class="form-label small mb-1">Notes</label>
+                          <input class="form-control" type="text" data-field="note" placeholder="e.g., natural waist">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-md-auto text-center" style="">
+                    <img class="img-fluid measure-image" alt="Waist measurement guide"
+                      src="https://www.thatbritishtweedcompany.co.uk/wp-content/uploads/2019/10/Womens-Natural-Waist-r.gif">
+                  </div>
+                </div>
+
+                <div class="mt-3 d-flex gap-2">
+                  <button type="button" class="btn btn-outline-primary btn-sm" data-add-entry>
+                    + Add another Waist measurement
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Waistband -->
+            <section class="card shadow-sm measure-card" data-section="waistband" data-allow-multiple="true"
+              data-title="Waistband (Where Pants Sit)"
+              data-usedfor="Used for: jeans/shorts fit where worn; rise placement"
+              data-howto="Measure around your body where the waistband of your most-worn pants sits (often below natural waist). Keep tape level."
+              data-image="https://www.thatbritishtweedcompany.co.uk/wp-content/uploads/2019/10/Womens-Trouser-Waist-r.gif">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col">
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3">
+                      <div class="flex-grow-1">
+                        <h3 class="h5 mb-1">Waistband (Where Pants Sit)</h3>
+                        <div class="text-secondary small used-for">Used for: jeans/shorts fit where worn; rise placement
+                        </div>
+                        <div class="text-secondary small how-to mt-2">
+                          Measure around your waist at the height where you would like to wear your trousers, not your natural waist.  Do not pull the tape measure too tight.  If you are not sure and have an existing pair of trousers that fit as you would like, wear them, and measure around the waist band where they sit.
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mt-3" data-entries>
+                      <div class="row g-2 mt-2 align-items-end">
+                        <div class="col-12 col-md-4">
+                          <label class="form-label small mb-1">Value</label>
+                          <input class="form-control" type="number" step="0.1" min="0" data-field="value"
+                            placeholder="e.g., 34">
+                        </div>
+                        <div class="col-12 col-md-3">
+                          <label class="form-label small mb-1">Unit</label>
+                          <select class="form-select" data-field="unit">
+                            <option value="in">in</option>
+                            <option value="cm">cm</option>
+                          </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                          <label class="form-label">Sizing / Fit Type</label>
+                          <select class="form-select" data-field="sizingType">
+                            <option value="">Unspecified</option>
+                            <option value="female">Female / Women’s</option>
+                            <option value="male">Male / Men’s</option>
+                            <option value="petite">Petite</option>
+                            <option value="kids">Kids</option>
+                            <option value="unisex">Unisex</option>
+                            <option value="custom">Custom</option>
+                          </select>
+                        </div>
+                        <div class="col-12 col-md-5">
+                          <label class="form-label small mb-1">Notes</label>
+                          <input class="form-control" type="text" data-field="note"
+                            placeholder="e.g., favorite jeans position">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-md-auto text-center" style="max-width: 220px;">
+                    <img class="img-fluid measure-image" alt="Waistband measurement guide"
+                      src="https://www.thatbritishtweedcompany.co.uk/wp-content/uploads/2019/10/Womens-Trouser-Waist-r.gif">
+                  </div>
+                </div>
+
+                <div class="mt-3 d-flex gap-2">
+                  <button type="button" class="btn btn-outline-primary btn-sm" data-add-entry>
+                    + Add another Waistband measurement
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Hips / Seat -->
+            <section class="card shadow-sm measure-card" data-section="hipsSeat" data-allow-multiple="true"
+              data-title="Hips / Seat" data-usedfor="Used for: pants, skirts, dresses; measured at fullest point"
+              data-howto="With feet together, measure around the fullest part of your hips/seat. Keep tape level all the way around."
+              data-image="https://www.thatbritishtweedcompany.co.uk/wp-content/uploads/2019/10/Womens-Hips-Seat-r.gif">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col">
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3">
+                      <div class="flex-grow-1">
+                        <h3 class="h5 mb-1">Hips / Seat</h3>
+                        <div class="text-secondary small used-for">Used for: pants, skirts, dresses; measured at fullest
+                          point</div>
+                        <div class="text-secondary small how-to mt-2">
+                          Measure around the fullest part of your hips AND seat (tailor term for bum). Stand feet hip width apart, making sure your pockets are empty and the tape is level and untwisted. You should just barely feel the tape against your body, do not pull it too tight.
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mt-3" data-entries>
+                      <div class="row g-2 mt-2 align-items-end">
+                        <div class="col-12 col-md-4">
+                          <label class="form-label small mb-1">Value</label>
+                          <input class="form-control" type="number" step="0.1" min="0" data-field="value"
+                            placeholder="e.g., 40">
+                        </div>
+                        <div class="col-12 col-md-3">
+                          <label class="form-label small mb-1">Unit</label>
+                          <select class="form-select" data-field="unit">
+                            <option value="in">in</option>
+                            <option value="cm">cm</option>
+                          </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                          <label class="form-label">Sizing / Fit Type</label>
+                          <select class="form-select" data-field="sizingType">
+                            <option value="">Unspecified</option>
+                            <option value="female">Female / Women’s</option>
+                            <option value="male">Male / Men’s</option>
+                            <option value="petite">Petite</option>
+                            <option value="kids">Kids</option>
+                            <option value="unisex">Unisex</option>
+                            <option value="custom">Custom</option>
+                          </select>
+                        </div>
+                        <div class="col-12 col-md-5">
+                          <label class="form-label small mb-1">Notes</label>
+                          <input class="form-control" type="text" data-field="note"
+                            placeholder="e.g., fullest part, level tape">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-md-auto text-center" style="max-width: 220px;">
+                    <img class="img-fluid measure-image" alt="Hips/Seat measurement guide"
+                      src="https://www.thatbritishtweedcompany.co.uk/wp-content/uploads/2019/10/Womens-Hips-Seat-r.gif">
+                  </div>
+                </div>
+
+                <div class="mt-3 d-flex gap-2">
+                  <button type="button" class="btn btn-outline-primary btn-sm" data-add-entry>
+                    + Add another Hips/Seat measurement
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Stomach -->
+            <section class="card shadow-sm measure-card" data-section="stomach" data-allow-multiple="true"
+              data-title="Stomach" data-usedfor="Used for: comfort fit in tops, dresses, high-rise items"
+              data-howto="Measure around the fullest part of your stomach (often near belly button). Stand relaxed and don’t suck in."
+              data-image="https://www.thatbritishtweedcompany.co.uk/wp-content/uploads/2018/08/Measure-Yourself-Guide-Stomach.gif">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col">
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3">
+                      <div class="flex-grow-1">
+                        <h3 class="h5 mb-1">Stomach</h3>
+                        <div class="text-secondary small used-for">Used for: comfort fit in tops, dresses, high-rise
+                          items</div>
+                        <div class="text-secondary small how-to mt-2">
+                          Measure around the fullest part of your stomach (often near belly button). Stand relaxed and
+                          don’t suck in.
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mt-3" data-entries>
+                      <div class="row g-2 mt-2 align-items-end">
+                        <div class="col-12 col-md-4">
+                          <label class="form-label small mb-1">Value</label>
+                          <input class="form-control" type="number" step="0.1" min="0" data-field="value"
+                            placeholder="e.g., 36">
+                        </div>
+                        <div class="col-12 col-md-3">
+                          <label class="form-label small mb-1">Unit</label>
+                          <select class="form-select" data-field="unit">
+                            <option value="in">in</option>
+                            <option value="cm">cm</option>
+                          </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                          <label class="form-label">Sizing / Fit Type</label>
+                          <select class="form-select" data-field="sizingType">
+                            <option value="">Unspecified</option>
+                            <option value="female">Female / Women’s</option>
+                            <option value="male">Male / Men’s</option>
+                            <option value="petite">Petite</option>
+                            <option value="kids">Kids</option>
+                            <option value="unisex">Unisex</option>
+                            <option value="custom">Custom</option>
+                          </select>
+                        </div>
+                        <div class="col-12 col-md-5">
+                          <label class="form-label small mb-1">Notes</label>
+                          <input class="form-control" type="text" data-field="note" placeholder="e.g., relaxed stance">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-md-auto text-center" style="">
+                    <img class="img-fluid measure-image" alt="Stomach measurement guide"
+                      src="https://www.thatbritishtweedcompany.co.uk/wp-content/uploads/2018/08/Measure-Yourself-Guide-Stomach.gif">
+                  </div>
+                </div>
+
+                <div class="mt-3 d-flex gap-2">
+                  <button type="button" class="btn btn-outline-primary btn-sm" data-add-entry>
+                    + Add another Stomach measurement
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Sleeve Length -->
+            <section class="card shadow-sm measure-card" data-section="sleeveLength" data-allow-multiple="true"
+              data-title="Sleeve Length" data-usedfor="Used for: shirts, jackets, coats; cuff placement"
+              data-howto="With arm slightly bent, measure from shoulder point down the outside of the arm to the wrist bone (or desired cuff point)."
+              data-image="https://www.thatbritishtweedcompany.co.uk/wp-content/uploads/2018/08/Measure-Yourself-Guide-Sleeve-Length.gif">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col">
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3">
+                      <div class="flex-grow-1">
+                        <h3 class="h5 mb-1">Sleeve Length</h3>
+                        <div class="text-secondary small used-for">Used for: shirts, jackets, coats; cuff placement
+                        </div>
+                        <div class="text-secondary small how-to mt-2">
+                          With your arm relaxed at your side, measure from where shoulder seam meets the crown down to your desired length, generally at the base of the thumb where it meets your wrist.
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mt-3" data-entries>
+                      <div class="row g-2 mt-2 align-items-end">
+                        <div class="col-12 col-md-4">
+                          <label class="form-label small mb-1">Value</label>
+                          <input class="form-control" type="number" step="0.1" min="0" data-field="value"
+                            placeholder="e.g., 33">
+                        </div>
+                        <div class="col-12 col-md-3">
+                          <label class="form-label small mb-1">Unit</label>
+                          <select class="form-select" data-field="unit">
+                            <option value="in">in</option>
+                            <option value="cm">cm</option>
+                          </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                          <label class="form-label">Sizing / Fit Type</label>
+                          <select class="form-select" data-field="sizingType">
+                            <option value="">Unspecified</option>
+                            <option value="female">Female / Women’s</option>
+                            <option value="male">Male / Men’s</option>
+                            <option value="petite">Petite</option>
+                            <option value="kids">Kids</option>
+                            <option value="unisex">Unisex</option>
+                            <option value="custom">Custom</option>
+                          </select>
+                        </div>
+                        <div class="col-12 col-md-5">
+                          <label class="form-label small mb-1">Notes</label>
+                          <input class="form-control" type="text" data-field="note" placeholder="e.g., to wrist bone">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-md-auto text-center" style="max-width: 220px;">
+                    <img class="img-fluid measure-image" alt="Sleeve length measurement guide"
+                      src="https://www.thatbritishtweedcompany.co.uk/wp-content/uploads/2018/08/Measure-Yourself-Guide-Sleeve-Length.gif">
+                  </div>
+                </div>
+
+                <div class="mt-3 d-flex gap-2">
+                  <button type="button" class="btn btn-outline-primary btn-sm" data-add-entry>
+                    + Add another Sleeve Length measurement
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Upper Arm Circumference -->
+            <section class="card shadow-sm measure-card" data-section="upperArm" data-allow-multiple="true"
+              data-title="Upper Arm Circumference" data-usedfor="Used for: fitted sleeves, compression wear, tailoring"
+              data-howto="Measure around the fullest part of the upper arm (bicep). Keep arm relaxed at your side and tape level."
+              data-image="https://www.thatbritishtweedcompany.co.uk/wp-content/uploads/2018/08/Measure-Yourself-Guide-Bicep.gif">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col">
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3">
+                      <div class="flex-grow-1">
+                        <h3 class="h5 mb-1">Upper Arm Circumference</h3>
+                        <div class="text-secondary small used-for">Used for: fitted sleeves, compression wear, tailoring
+                        </div>
+                        <div class="text-secondary small how-to mt-2">
+                          Flex your arm to 90 degrees and measure the circumference of your bicep at its widest point.
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mt-3" data-entries>
+                      <div class="row g-2 mt-2 align-items-end">
+                        <div class="col-12 col-md-4">
+                          <label class="form-label small mb-1">Value</label>
+                          <input class="form-control" type="number" step="0.1" min="0" data-field="value"
+                            placeholder="e.g., 13">
+                        </div>
+                        <div class="col-12 col-md-3">
+                          <label class="form-label small mb-1">Unit</label>
+                          <select class="form-select" data-field="unit">
+                            <option value="in">in</option>
+                            <option value="cm">cm</option>
+                          </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                          <label class="form-label">Sizing / Fit Type</label>
+                          <select class="form-select" data-field="sizingType">
+                            <option value="">Unspecified</option>
+                            <option value="female">Female / Women’s</option>
+                            <option value="male">Male / Men’s</option>
+                            <option value="petite">Petite</option>
+                            <option value="kids">Kids</option>
+                            <option value="unisex">Unisex</option>
+                            <option value="custom">Custom</option>
+                          </select>
+                        </div>
+                        <div class="col-12 col-md-5">
+                          <label class="form-label small mb-1">Notes</label>
+                          <input class="form-control" type="text" data-field="note" placeholder="e.g., arm relaxed">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-md-auto text-center" style="">
+                    <img class="img-fluid measure-image" alt="Upper arm measurement guide"
+                      src="https://www.thatbritishtweedcompany.co.uk/wp-content/uploads/2018/08/Measure-Yourself-Guide-Bicep.gif">
+                  </div>
+                </div>
+
+                <div class="mt-3 d-flex gap-2">
+                  <button type="button" class="btn btn-outline-primary btn-sm" data-add-entry>
+                    + Add another Upper Arm measurement
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Wrist Circumference -->
+            <section class="card shadow-sm measure-card" data-section="wrist" data-allow-multiple="true"
+              data-title="Wrist Circumference" data-usedfor="Used for: cuffs, bracelets, watch sizing, gloves reference"
+              data-howto="Measure around the wrist bone where a watch would sit. Keep tape snug but comfortable."
+              data-image="https://www.thatbritishtweedcompany.co.uk/wp-content/uploads/2018/08/Measure-Yourself-Guide-Wrist.gif">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col">
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3">
+                      <div class="flex-grow-1">
+                        <h3 class="h5 mb-1">Wrist Circumference</h3>
+                        <div class="text-secondary small used-for">Used for: cuffs, bracelets, watch sizing, gloves
+                          reference</div>
+                        <div class="text-secondary small how-to mt-2">
+                          Measure around the wrist bone where a watch would sit. Keep tape snug but comfortable.
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mt-3" data-entries>
+                      <div class="row g-2 mt-2 align-items-end">
+                        <div class="col-12 col-md-4">
+                          <label class="form-label small mb-1">Value</label>
+                          <input class="form-control" type="number" step="0.1" min="0" data-field="value"
+                            placeholder="e.g., 6.5">
+                        </div>
+                        <div class="col-12 col-md-3">
+                          <label class="form-label small mb-1">Unit</label>
+                          <select class="form-select" data-field="unit">
+                            <option value="in">in</option>
+                            <option value="cm">cm</option>
+                          </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                          <label class="form-label">Sizing / Fit Type</label>
+                          <select class="form-select" data-field="sizingType">
+                            <option value="">Unspecified</option>
+                            <option value="female">Female / Women’s</option>
+                            <option value="male">Male / Men’s</option>
+                            <option value="petite">Petite</option>
+                            <option value="kids">Kids</option>
+                            <option value="unisex">Unisex</option>
+                            <option value="custom">Custom</option>
+                          </select>
+                        </div>
+                        <div class="col-12 col-md-5">
+                          <label class="form-label small mb-1">Notes</label>
+                          <input class="form-control" type="text" data-field="note"
+                            placeholder="e.g., snug but not tight">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-md-auto text-center" style="">
+                    <img class="img-fluid measure-image" alt="Wrist measurement guide"
+                      src="https://www.thatbritishtweedcompany.co.uk/wp-content/uploads/2018/08/Measure-Yourself-Guide-Wrist.gif">
+                  </div>
+                </div>
+
+                <div class="mt-3 d-flex gap-2">
+                  <button type="button" class="btn btn-outline-primary btn-sm" data-add-entry>
+                    + Add another Wrist measurement
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Inseam -->
+            <section class="card shadow-sm measure-card" data-section="inseam" data-allow-multiple="true"
+              data-title="Inseam" data-usedfor="Used for: pants length; inner leg seam"
+              data-howto="Measure from the crotch seam area straight down the inside of the leg to where you want the hem to land."
+              data-image="https://www.thatbritishtweedcompany.co.uk/wp-content/uploads/2019/09/Inside-Leg.gif">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col">
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3">
+                      <div class="flex-grow-1">
+                        <h3 class="h5 mb-1">Inseam</h3>
+                        <div class="text-secondary small used-for">Used for: pants length; inner leg seam</div>
+                        <div class="text-secondary small how-to mt-2">
+                          We typically make our trousers from the out-seam you provide, but inseam can be useful in some circumstances. Again it can help if you wear a pair of trousers you know fit you well, and/or wear shoes similar to those you intend to wear with the suit. Measure vertically from the bottom of the trouser (typically 3cm from the floor), up the inside seam to the desired height of the crotch. In Made to Order / standard store bought trousers this is typically 30″ (short), 32″ (regular), 34″ (long).
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mt-3" data-entries>
+                      <div class="row g-2 mt-2 align-items-end">
+                        <div class="col-12 col-md-4">
+                          <label class="form-label small mb-1">Value</label>
+                          <input class="form-control" type="number" step="0.1" min="0" data-field="value"
+                            placeholder="e.g., 30">
+                        </div>
+                        <div class="col-12 col-md-3">
+                          <label class="form-label small mb-1">Unit</label>
+                          <select class="form-select" data-field="unit">
+                            <option value="in">in</option>
+                            <option value="cm">cm</option>
+                          </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                          <label class="form-label">Sizing / Fit Type</label>
+                          <select class="form-select" data-field="sizingType">
+                            <option value="">Unspecified</option>
+                            <option value="female">Female / Women’s</option>
+                            <option value="male">Male / Men’s</option>
+                            <option value="petite">Petite</option>
+                            <option value="kids">Kids</option>
+                            <option value="unisex">Unisex</option>
+                            <option value="custom">Custom</option>
+                          </select>
+                        </div>
+                        <div class="col-12 col-md-5">
+                          <label class="form-label small mb-1">Notes</label>
+                          <input class="form-control" type="text" data-field="note" placeholder="e.g., preferred hem">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-md-auto text-center" style="max-width: 220px;">
+                    <img class="img-fluid measure-image" alt="Inseam measurement guide"
+                      src="https://www.thatbritishtweedcompany.co.uk/wp-content/uploads/2019/09/Inside-Leg.gif">
+                  </div>
+                </div>
+
+                <div class="mt-3 d-flex gap-2">
+                  <button type="button" class="btn btn-outline-primary btn-sm" data-add-entry>
+                    + Add another Inseam measurement
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Outseam -->
+            <section class="card shadow-sm measure-card" data-section="outseam" data-allow-multiple="true"
+              data-title="Outseam" data-usedfor="Used for: pants length; outer leg from waistband to hem"
+              data-howto="Measure from where the waistband sits down the outside of the leg to where you want the hem to land."
+              data-image="https://www.thatbritishtweedcompany.co.uk/wp-content/uploads/2018/08/Measure-Yourself-Guide-Trouser-Length.gif">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col">
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3">
+                      <div class="flex-grow-1">
+                        <h3 class="h5 mb-1">Outseam</h3>
+                        <div class="text-secondary small used-for">Used for: pants length; outer leg from waistband to
+                          hem</div>
+                        <div class="text-secondary small how-to mt-2">
+                          Measure vertically from the top of where you want the trouser waist to sit down along the side pant seam, to the desired trouser length. This is typically around 3cm above the ground. If you want to help you can a pair of trousers you know fit you well, and/or wear shoes similar to those you intend to wear with the suit.
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mt-3" data-entries>
+                      <div class="row g-2 mt-2 align-items-end">
+                        <div class="col-12 col-md-4">
+                          <label class="form-label small mb-1">Value</label>
+                          <input class="form-control" type="number" step="0.1" min="0" data-field="value"
+                            placeholder="e.g., 40">
+                        </div>
+                        <div class="col-12 col-md-3">
+                          <label class="form-label small mb-1">Unit</label>
+                          <select class="form-select" data-field="unit">
+                            <option value="in">in</option>
+                            <option value="cm">cm</option>
+                          </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                          <label class="form-label">Sizing / Fit Type</label>
+                          <select class="form-select" data-field="sizingType">
+                            <option value="">Unspecified</option>
+                            <option value="female">Female / Women’s</option>
+                            <option value="male">Male / Men’s</option>
+                            <option value="petite">Petite</option>
+                            <option value="kids">Kids</option>
+                            <option value="unisex">Unisex</option>
+                            <option value="custom">Custom</option>
+                          </select>
+                        </div>
+                        <div class="col-12 col-md-5">
+                          <label class="form-label small mb-1">Notes</label>
+                          <input class="form-control" type="text" data-field="note"
+                            placeholder="e.g., waistband to hem">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-md-auto text-center" style="max-width: 220px;">
+                    <img class="img-fluid measure-image" alt="Outseam measurement guide"
+                      src="https://www.thatbritishtweedcompany.co.uk/wp-content/uploads/2018/08/Measure-Yourself-Guide-Trouser-Length.gif">
+                  </div>
+                </div>
+
+                <div class="mt-3 d-flex gap-2">
+                  <button type="button" class="btn btn-outline-primary btn-sm" data-add-entry>
+                    + Add another Outseam measurement
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Thigh Circumference -->
+            <section class="card shadow-sm measure-card" data-section="thigh" data-allow-multiple="true"
+              data-title="Thigh Circumference" data-usedfor="Used for: slim-fit pants, leggings, athletic wear comfort"
+              data-howto="Measure around the fullest part of the thigh (a few inches below crotch). Stand relaxed with feet slightly apart."
+              data-image="https://www.thatbritishtweedcompany.co.uk/wp-content/uploads/2018/08/Measure-Yourself-Guide-Thigh.gif">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col">
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3">
+                      <div class="flex-grow-1">
+                        <h3 class="h5 mb-1">Thigh Circumference</h3>
+                        <div class="text-secondary small used-for">Used for: slim-fit pants, leggings, athletic wear
+                          comfort</div>
+                        <div class="text-secondary small how-to mt-2">
+                          Measure the circumference of your thigh at its widest point,  this is usually near the top of the inseam but may be slightly lower depending on your physique.
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mt-3" data-entries>
+                      <div class="row g-2 mt-2 align-items-end">
+                        <div class="col-12 col-md-4">
+                          <label class="form-label small mb-1">Value</label>
+                          <input class="form-control" type="number" step="0.1" min="0" data-field="value"
+                            placeholder="e.g., 23">
+                        </div>
+                        <div class="col-12 col-md-3">
+                          <label class="form-label small mb-1">Unit</label>
+                          <select class="form-select" data-field="unit">
+                            <option value="in">in</option>
+                            <option value="cm">cm</option>
+                          </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                          <label class="form-label">Sizing / Fit Type</label>
+                          <select class="form-select" data-field="sizingType">
+                            <option value="">Unspecified</option>
+                            <option value="female">Female / Women’s</option>
+                            <option value="male">Male / Men’s</option>
+                            <option value="petite">Petite</option>
+                            <option value="kids">Kids</option>
+                            <option value="unisex">Unisex</option>
+                            <option value="custom">Custom</option>
+                          </select>
+                        </div>
+                        <div class="col-12 col-md-5">
+                          <label class="form-label small mb-1">Notes</label>
+                          <input class="form-control" type="text" data-field="note" placeholder="e.g., fullest point">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-md-auto text-center" style="max-width: 220px;">
+                    <img class="img-fluid measure-image" alt="Thigh measurement guide"
+                      src="https://www.thatbritishtweedcompany.co.uk/wp-content/uploads/2018/08/Measure-Yourself-Guide-Thigh.gif">
+                  </div>
+                </div>
+
+                <div class="mt-3 d-flex gap-2">
+                  <button type="button" class="btn btn-outline-primary btn-sm" data-add-entry>
+                    + Add another Thigh measurement
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Back Length -->
+            <section class="card shadow-sm measure-card" data-section="backLength" data-allow-multiple="true"
+              data-title="Back Length" data-usedfor="Used for: tops, dresses, jackets; torso length fit"
+              data-howto="Measure from the prominent bone at the base of the neck down the spine to your natural waist (or desired hem point). Keep posture natural."
+              data-image="https://www.thatbritishtweedcompany.co.uk/wp-content/uploads/2019/09/Vest-Length.gif">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col">
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3">
+                      <div class="flex-grow-1">
+                        <h3 class="h5 mb-1">Back Length</h3>
+                        <div class="text-secondary small used-for">Used for: tops, dresses, jackets; torso length fit
+                        </div>
+                        <div class="text-secondary small how-to mt-2">
+                          Measure vertically from the where the back body of the shirt meets the collar seam to the desired length of the waistcoat usually somewhere from the lower back to the top of the seat.
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mt-3" data-entries>
+                      <div class="row g-2 mt-2 align-items-end">
+                        <div class="col-12 col-md-4">
+                          <label class="form-label small mb-1">Value</label>
+                          <input class="form-control" type="number" step="0.1" min="0" data-field="value"
+                            placeholder="e.g., 16">
+                        </div>
+                        <div class="col-12 col-md-3">
+                          <label class="form-label small mb-1">Unit</label>
+                          <select class="form-select" data-field="unit">
+                            <option value="in">in</option>
+                            <option value="cm">cm</option>
+                          </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                          <label class="form-label">Sizing / Fit Type</label>
+                          <select class="form-select" data-field="sizingType">
+                            <option value="">Unspecified</option>
+                            <option value="female">Female / Women’s</option>
+                            <option value="male">Male / Men’s</option>
+                            <option value="petite">Petite</option>
+                            <option value="kids">Kids</option>
+                            <option value="unisex">Unisex</option>
+                            <option value="custom">Custom</option>
+                          </select>
+                        </div>
+                        <div class="col-12 col-md-5">
+                          <label class="form-label small mb-1">Notes</label>
+                          <input class="form-control" type="text" data-field="note"
+                            placeholder="e.g., neck bone to waist">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-md-auto text-center" style="max-width: 220px;">
+                    <img class="img-fluid measure-image" alt="Back length measurement guide"
+                      src="https://www.thatbritishtweedcompany.co.uk/wp-content/uploads/2019/09/Vest-Length.gif">
+                  </div>
+                </div>
+
+                <div class="mt-3 d-flex gap-2">
+                  <button type="button" class="btn btn-outline-primary btn-sm" data-add-entry>
+                    + Add another Back Length measurement
+                  </button>
+                </div>
+              </div>
+            </section>
+
+    </main>
+
+    <footer>
+      <div class="mt-3 card shadow-sm">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <h2 class="h5 mb-0">Saved Entries</h2>
+            <span id="savedCount" class="badge text-bg-secondary">0</span>
+          </div>
+          <div id="savedList" class="list-group small">
+            <!-- JS renders saved entries here -->
+          </div>
+          <div class="text-secondary small mt-3">
+            Saved locally in your browser. Use Download/Upload for backups or moving devices.
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap 5 (JS) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Your app logic -->
+    <script src="app.js"></script>
+</body>
+
+</html>
