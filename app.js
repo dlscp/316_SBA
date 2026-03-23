@@ -7,7 +7,6 @@ const els = {
     form: document.getElementById("measureForm"),
     date: document.getElementById("date"),
     personName: document.getElementById("personName"),
-    //   shoeSize: document.getElementById("shoeSize"), not using it right now, add back in later?
     globalUnit: document.getElementById("globalUnit"),
     generalNotes: document.getElementById("generalNotes"),
 
@@ -87,7 +86,7 @@ function getEntryFields(entryRow) {
     };
 }
 
-/*Read / Write record */
+/* record */
 
 function readFormRecord() {
     const record = {
@@ -95,7 +94,7 @@ function readFormRecord() {
         savedAt: new Date().toISOString(),
         date: els.date?.value || "",
         personName: els.personName?.value?.trim() || "",
-        // shoeSize: els.shoeSize?.value?.trim?.() || "",
+        
         generalNotes: els.generalNotes?.value?.trim() || "",
         defaultUnit: els.globalUnit?.value || "in",
         measurements: {}
@@ -137,7 +136,6 @@ function readFormRecord() {
 function writeFormRecord(record) {
     if (els.date) els.date.value = record.date || todayISO();
     if (els.personName) els.personName.value = record.personName || "";
-    // if (els.shoeSize) els.shoeSize.value = record.shoeSize || "";
     if (els.generalNotes) els.generalNotes.value = record.generalNotes || "";
     if (els.globalUnit) els.globalUnit.value = record.defaultUnit || "in";
 
@@ -150,10 +148,10 @@ function writeFormRecord(record) {
         const allowMultiple = section.getAttribute("data-allow-multiple") === "true";
         const list = record.measurements?.[key] || [];
 
-        // Clear existing rows
+        // clear existing rows
         container.innerHTML = "";
 
-        // If there are no saved entries, create one empty row
+        // if there are no saved entries, create one empty row
         if (list.length === 0) {
             container.appendChild(makeEntryRow(section, {}, true));
             return;
@@ -169,7 +167,7 @@ function writeFormRecord(record) {
 
 }
 
-/* Entry row creation / Add Another */
+/* entry row creation / add Another */
 
 function makeEntryRow(sectionEl, preset = {}, allowRemove = true) {
     
@@ -205,13 +203,12 @@ function makeEntryRow(sectionEl, preset = {}, allowRemove = true) {
 
     <div class="col-12 col-md-5">
       <label class="form-label small mb-1">Notes</label>
-      <input class="form-control" type="text" data-field="note" placeholder="e.g., measured at fullest point">
+      <input class="form-control" type="text" data-field="note" placeholder="e.g., measured over clothes">
     </div>
 
     <div class="col-12 col-md-1 d-grid">
       <button type="button" class="btn btn-outline-danger btn-sm" data-remove-row title="Remove entry">✕</button>
-    </div>
-  `;
+    </div>`;
 
     const { valueEl, unitEl, sizingTypeEl, noteEl } = getEntryFields(row);
 
@@ -224,12 +221,10 @@ function makeEntryRow(sectionEl, preset = {}, allowRemove = true) {
     if (!allowRemove) {
         removeBtn?.classList.add("d-none");
     } else {
-        // removeBtn?.addEventListener("click", () => {
-        //     row.remove();
-        //     ensureAtLeastOneRow(sectionEl);
+        
         removeBtn?.addEventListener("click", (e) => {
-            const entryRow = e.target.closest(".row"); // traversal
-            const container = entryRow.parentNode;     // traversal
+            const entryRow = e.target.closest(".row"); 
+            const container = entryRow.parentNode;     
             entryRow.remove();
 
             if (container.children.length === 0) {
@@ -238,15 +233,13 @@ function makeEntryRow(sectionEl, preset = {}, allowRemove = true) {
 
         });
     }
-
-
     return row;
 }
 
+// worried about this one not working but seems okay for now
 function ensureAtLeastOneRow(sectionEl) {
     const container = getEntriesContainer(sectionEl);
     if (!container) return;
-
 
     if (getEntryRows(sectionEl).length === 0) {
         container.appendChild(makeEntryRow(sectionEl, {}, false));
@@ -263,16 +256,15 @@ function wireAddButtons() {
             if (!container) return;
             container.appendChild(makeEntryRow(section, {}, true));
 
-            // make sure the newly created row unit matches default - shouldnt cause issues 
+            // make sure the newly created row unit matches default - issue fixed
             applyGlobalUnitToAll(els.globalUnit?.value || "in");
         });
     });
 }
 
-/*  Units: change ALL in/cm selects to match default - worried about errors with mixed units */
+/*  units: change in/cm selects to match default - worried about errors with mixed units */
 
 function applyGlobalUnitToAll(unit) {
-    // Find EVERY select and set it.
     const unitSelects = $$('select[data-field="unit"]');
     unitSelects.forEach(sel => {
         const options = Array.from(sel.options).map(o => o.value);
@@ -284,7 +276,7 @@ function applyGlobalUnitToAll(unit) {
     setStatus(`Default units set to ${unit}.`, "muted");
 }
 
-/* Saved list */
+/* saved list */
 
 function recordTitle(r) {
     const name = r.personName ? ` — ${r.personName}` : "";
@@ -311,10 +303,8 @@ function renderSavedList() {
 
         const left = document.createElement("div");
         left.className = "me-auto";
-        left.innerHTML = `
-    <div class="fw-semibold">${escapeHtml(recordTitle(r))}</div>
-    <div class="text-secondary small">${escapeHtml(new Date(r.savedAt).toLocaleString())}</div>
-  `;
+        left.innerHTML = `<div class="fw-semibold">${escapeHtml(recordTitle(r))}</div>
+    <div class="text-secondary small">${escapeHtml(new Date(r.savedAt).toLocaleString())}</div>`;
 
         const actions = document.createElement("div");
         actions.className = "d-flex gap-2";
@@ -346,12 +336,12 @@ function renderSavedList() {
 };
 
 
-/* Buttons: Save / Clear / Delete / Import / Export */
+/* buttons: save / clear / delete / import / export */
 
 function saveCurrent() {
     if (!els.date?.value) {
         els.form?.classList?.add("was-validated");
-        setStatus("Please choose a date before saving.", "danger");
+        setStatus("Enter date before saving.", "danger");
         return;
     }
 
@@ -369,7 +359,6 @@ function saveCurrent() {
 function clearForm() {
     if (els.date) els.date.value = todayISO();
     if (els.personName) els.personName.value = "";
-    // if (els.shoeSize) els.shoeSize.value = "";
     if (els.generalNotes) els.generalNotes.value = "";
 
     // clear all measurement rows and leave one blank per section
@@ -437,6 +426,7 @@ function uploadJSON(file) {
     reader.readAsText(file);
 }
 
+// added only as a suggestion from ai, makes sense but could remove 
 function escapeHtml(str) {
     // escaping for display 
     return String(str)
@@ -452,7 +442,7 @@ function escapeHtml(str) {
 document.addEventListener("DOMContentLoaded", () => {
     if (els.date && !els.date.value) els.date.value = todayISO();
 
-    // Ensure each section starts with at least one entry row
+    //each section starts with at least one entry row
     getSections().forEach(section => {
         const container = getEntriesContainer(section);
         if (!container) return;
@@ -479,7 +469,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
-    // Wire section "+ Add another" buttons
+    // "+ add another" buttons
     wireAddButtons();
 
     // Load saved list
@@ -498,7 +488,7 @@ document.addEventListener("DOMContentLoaded", () => {
         e.target.value = "";
     });
 
-    // Default unit change -> update ALL unit selects
+    // Default unit change .... this might cause issues - review later
     els.globalUnit?.addEventListener("change", () => {
         applyGlobalUnitToAll(els.globalUnit.value);
     });
