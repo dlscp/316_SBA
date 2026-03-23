@@ -1,6 +1,10 @@
 SBA 316: 
 The Document Object Model
 
+Dev Notes
+
+`Everything looks good to go. I ended up just using the image links rather than actually having assets. I would go back and create an option to select fit type for measuring for each measurement and have it display the way to mesure for that fit type (mens vs womens vs kids). I would also add more options for measuring and put in better descriptions. I would also add size charts and foot sizing. Otherwise looks good to go. `
+
 Version 1.0, 06/26/23
 Click here to open in a separate window.
 
@@ -171,7 +175,6 @@ What would you add to, or change about your application if given more time?
 Use this space to make notes for your future self about anything that you think is important to remember about this process, or that may aid you when attempting something similar again:
 
 
-Everything looks good to go. I ended up just using the image links rather than actually having assets. I would go back and create an option to select fit type for measuring for each measurement and have it display the way to mesure for that fit type (mens vs womens vs kids). I would also add more options for measuring and put in better descriptions. I would also add size charts and foot sizing. Otherwise looks good to go. 
 
 
 
